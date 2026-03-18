@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EcoTrack Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2344/2344132.png">
+</head>
+<body>
+
+    <div class="glass-app">
+        <header>
+            <span id="settings-btn">⚙️</span>
+            <p class="label">Solde Total</p>
+            <h1 id="balance">0.00 €</h1>
+        </header>
+
+        <main>
+            <div class="card-input">
+               <div class="input-group">
+                    <label>Quoi ?</label>
+                    <input type="text" id="description" placeholder="Ex: Restaurant...">
+               </div>
+    
+               <div class="input-group">
+                  <label>Combien ?</label>
+                  <div class="row">
+                     <input type="number" id="amount" placeholder="0.00" inputmode="decimal">
+                     <select id="type-select">
+                          <option value="minus">Dépense</option>
+                          <option value="plus">Reçu</option>
+                     </select>
+                  </div>
+               </div>
+
+               <button id="add-btn">Ajouter</button>
+            </div>
+
+            <section class="history-section">
+                <div class="history-header">
+                    <h3>Activités</h3>
+                    <span class="view-all" id="view-all-btn">Tout voir</span>
+                </div>
+                <div class="scroll-area">
+                    <ul id="transaction-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="full-history-modal" class="modal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <button id="close-modal">←</button>
+                <h2>Historique</h2>
+            </header>
+            <div class="modal-scroll-area">
+                <ul id="full-transaction-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <button id="close-settings">←</button>
+                <h2>Options</h2>
+            </header>
+            <div class="modal-scroll-area settings-view">
+                <button id="reset-btn">Réinitialiser tout</button>
+                <p class="warning">Supprime définitivement vos données.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
